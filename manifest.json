@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "EnglishHelper",
+  "version": "1.0.0",
+  "description": "Herramienta para aprender inglés desde páginas web.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js", "tooltip.js"],
+      "css": ["tooltip.css"]
+    }
+  ],
+  "action": {
+    "default_title": "EnglishHelper",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html"
+}
